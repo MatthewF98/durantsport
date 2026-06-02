@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange × Durant Sports — Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bc-dark:#1a1f36;--bc-blue:#0066FF;--bc-blue-light:#3d8bfd;--bc-cyan:#00C2CB;--bc-green:#00C853;--bc-orange:#FF6D00;--bc-red:#FF3D57;--bc-white:#fff;--bc-gray-50:#f7f8fc;--bc-gray-100:#eef0f6;--bc-gray-200:#d8dce8;--bc-gray-400:#9298b0;--bc-gray-600:#5c6180;--bc-gray-800:#2d3250;--bc-radius:16px;--bc-shadow:0 4px 24px rgba(0,0,0,.06);--bc-shadow-lg:0 12px 48px rgba(0,0,0,.1)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bc-gray-50);color:var(--bc-gray-800);line-height:1.65;-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bc-gray-100);transition:box-shadow .3s}.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.06)}.nav-inner{max-width:1140px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}.nav-logo img{height:32px}.nav-links{display:flex;gap:20px}.nav-links a{font-size:13px;font-weight:600;color:var(--bc-gray-600);text-decoration:none;transition:color .2s}.nav-links a:hover{color:var(--bc-blue)}
+.hero{position:relative;min-height:520px;background:linear-gradient(135deg,var(--bc-dark) 0%,#0d1b3e 40%,#0a2e5c 100%);display:flex;align-items:center;justify-content:center;padding:140px 32px 80px;overflow:hidden}.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(0,194,203,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(0,102,255,.12) 0%,transparent 50%)}.hero-grid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:60px 60px}.hero-content{position:relative;z-index:2;max-width:820px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,194,203,.12);border:1px solid rgba(0,194,203,.25);border-radius:50px;padding:6px 18px;font-size:12px;font-weight:600;color:var(--bc-cyan);letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px;animation:fadeInDown .6s ease-out}.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--bc-cyan);animation:pulse-dot 2s infinite}@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(36px,5vw,56px);font-weight:400;color:var(--bc-white);line-height:1.15;margin-bottom:20px;animation:fadeInUp .7s ease-out .1s both}.hero h1 span{background:linear-gradient(135deg,var(--bc-cyan),var(--bc-blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero p{font-size:17px;color:rgba(255,255,255,.6);max-width:640px;margin:0 auto 36px;animation:fadeInUp .7s ease-out .25s both}
+.hero-stat-row{display:flex;justify-content:center;gap:48px;animation:fadeInUp .7s ease-out .4s both;flex-wrap:wrap}.hero-stat{text-align:center}.hero-stat .num{font-size:32px;font-weight:800;color:var(--bc-white)}.hero-stat .num em{font-style:normal;background:linear-gradient(135deg,var(--bc-cyan),var(--bc-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero-stat .lbl{font-size:12px;font-weight:500;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeInDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.section{max-width:1140px;margin:0 auto;padding:56px 32px}.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:12px}.section-tag::before{content:'';width:20px;height:2px;background:linear-gradient(90deg,var(--bc-blue),var(--bc-cyan));border-radius:2px}.section h2{font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:400;color:var(--bc-dark);line-height:1.2;margin-bottom:16px}.section .subtitle{font-size:16px;color:var(--bc-gray-600);max-width:700px;margin-bottom:48px}
+.exec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.exec-card{background:var(--bc-white);border-radius:var(--bc-radius);padding:28px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform .3s,box-shadow .3s}.exec-card:hover{transform:translateY(-4px);box-shadow:var(--bc-shadow-lg)}.exec-card h3{font-size:15px;font-weight:700;color:var(--bc-dark);margin-bottom:8px}.exec-card p{font-size:13px;color:var(--bc-gray-600);line-height:1.6}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}.case-card{background:var(--bc-white);border-radius:var(--bc-radius);overflow:hidden;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}.case-card:hover{transform:translateY(-4px);box-shadow:var(--bc-shadow-lg)}.case-body{padding:24px;flex:1}.case-body h4{font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:6px}.case-body .case-sector{font-size:11px;font-weight:600;color:var(--bc-blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}.case-body p{font-size:13px;color:var(--bc-gray-600);line-height:1.6}
+.contact-section{background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);border-radius:var(--bc-radius);padding:48px;display:flex;align-items:center;gap:40px;color:#fff}.contact-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;flex-shrink:0}.contact-info h3{font-size:22px;font-weight:700;margin-bottom:4px}.contact-role{font-size:14px;color:var(--bc-cyan);font-weight:600;margin-bottom:12px}.contact-details{display:flex;gap:24px;flex-wrap:wrap}.contact-details a{color:rgba(255,255,255,.8);text-decoration:none}.contact-details span{font-size:13px;color:rgba(255,255,255,.6)}
+.footer{text-align:center;padding:40px 32px;font-size:12px;color:var(--bc-gray-400)}
+@media(max-width:768px){.nav-links{display:none}.hero{padding:120px 24px 60px}.hero-stat-row{gap:24px}.section{padding:40px 20px}.contact-section{flex-direction:column;text-align:center;padding:36px 24px}.contact-details{justify-content:center}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .7s ease-out}.reveal.visible{opacity:1;transform:translateY(0)}
+.ftab{padding:10px 18px;border-radius:8px;border:1px solid var(--bc-gray-200);background:var(--bc-white);font-size:13px;font-weight:600;color:var(--bc-gray-600);cursor:pointer;transition:all .2s}.ftab:hover{border-color:var(--bc-blue);color:var(--bc-blue)}.ftab.active{background:var(--bc-blue);color:#fff;border-color:var(--bc-blue)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nav-inner"><div class="nav-logo"><img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange"/></div><div class="nav-links"><a href="#summary">Summary</a><a href="#value">Value</a><a href="#features">Features</a><a href="#lightning">Lightning AI</a><a href="#cases">Case Studies</a><a href="#pricing">Indicative Pricing</a><a href="#contact">Next Steps</a></div></div></nav>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Tailored Proposal for Durant Sports</div>
+    <h1>Transforming <span>Durant Sports</span> with BigChange</h1>
+    <p>One platform to replace Paperdrop, RAM Tracking, Team-Up and spreadsheets — with smarter scheduling, group project jobs, job costing by category and a direct HubSpot integration that creates jobs automatically when quotes are accepted.</p>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="num"><em>HubSpot</em></div><div class="lbl">Integration — quote accepted, job created</div></div>
+      <div class="hero-stat"><div class="num"><em>Free</em></div><div class="lbl">Vehicle tracking — hardwired</div></div>
+      <div class="hero-stat"><div class="num"><em>1,700+</em></div><div class="lbl">Businesses already on BigChange</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- EXEC SUMMARY -->
+<section class="section" id="summary">
+  <div class="reveal">
+    <div class="section-tag">Executive Summary</div>
+    <h2>What BigChange means for Durant Sports</h2>
+    <p class="subtitle">George — you've been through Simpro and it wasn't right. Paperdrop is basic and you've outgrown it. You're not looking to change for the sake of it — you need it to actually work for the team. BigChange handles your scheduling, group projects, job costing by category, time tracking and HubSpot integration — while keeping PandaDoc and HubSpot exactly where they are.</p>
+  </div>
+  <div class="exec-grid">
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📅</div>
+      <h3>Scheduling — better than Team-Up, built for field teams</h3>
+      <p>Daily, weekly and monthly views. Drag-and-drop across all views. Default assistants so when you schedule the team leader, the assistant is allocated automatically. Drive time chevrons warn you if two jobs are too close. Saved favourite views so each person sees exactly what they need when they log in.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🏗️</div>
+      <h3>Group project jobs — survey, install, sign-off</h3>
+      <p>Multi-stage projects under one folder. Up to three stages — survey, install, completion or whatever your stages are. Different teams, different days, different worksheets — all under one project reference with one financial overview. See planned cost vs actual cost vs what's left to invoice, live.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🔗</div>
+      <h3>HubSpot integration — quote accepted, job created</h3>
+      <p>When a PandaDoc quote is accepted and HubSpot moves to the right deal stage, BigChange creates the job automatically — customer name, site, financials all pulled through. No re-entering anything. You asked for this specifically and we've confirmed it's possible via the API.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📊</div>
+      <h3>Job profitability by category</h3>
+      <p>Flooring, netting, CCTV, gates — each job assigned to a category. Revenue vs cost vs margin per category, across all projects. JustAsk AI — type "show me profitability on all CCTV work this year" and get an instant answer. No manual reports.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">⏱️</div>
+      <h3>Time tracking — hourly workers and overtime</h3>
+      <p>Clock in, clock out, GPS-stamped on the device. Assistants log their own start and finish times on the job. Weekly and monthly timesheet reports. Tied to vehicle tracking so travel time is accurate. Hourly rates per person so labour cost is calculated per job automatically.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🚐</div>
+      <h3>Vehicle tracking — replaces RAM Tracking, included free</h3>
+      <p>Live location, drive time per job, speeding, idling. Hardwired, installed free. Ties into job costing — true cost to send each team to each job. Replaces RAM Tracking and removes one of the five different apps you're currently running.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📋</div>
+      <h3>Worksheets per job type — flooring vs netting vs CCTV</h3>
+      <p>Different worksheets per job type. Select "netting job" and the right forms pull through automatically. Flooring team gets flooring forms. CCTV team gets CCTV forms. Conditional branching — if there's an issue, the right follow-up question appears. Customisable by your team, no developer needed.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">💷</div>
+      <h3>Xero — two-way integration, invoice workflow</h3>
+      <p>Invoice raised from completed job in one click. Syncs to Xero automatically. "Ready to invoice" flag raised on job completion — saved as a favourite view for the office. Pre-invoice payment flag so you can see at a glance what's been paid before the job goes ahead.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="section" id="value">
+  <div class="reveal">
+    <div class="section-tag">The Bigger Picture</div>
+    <h2>What this means for Durant Sports day to day</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🔗</div>
+      <h3>One system — not five apps</h3>
+      <p>Paperdrop, RAM Tracking, Team-Up, separate timesheets, spreadsheets — replaced by one platform. One login, one source of truth, one view of the whole business.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🏗️</div>
+      <h3>Simpler than Simpro — built for field teams</h3>
+      <p>You left Simpro because it was too complex and the team didn't use the app. BigChange is built around the field user — big buttons, simple workflow, voice-to-text for notes. The lads will actually use it.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">💰</div>
+      <h3>Know what every job actually costs</h3>
+      <p>Labour cost, vehicle cost, parts cost — all tracked per job and per category. See your true margin on flooring vs netting vs CCTV. Where are you profitable? Where aren't you? Now you'll know.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">⭐</div>
+      <h3>Better customer experience</h3>
+      <p>ETA alert with live tracking link when the team is on the way. Job confirmation sent automatically. Client portal for councils, trusts and schools — they log in and see all job cards, photos and certificates without you sending anything.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📈</div>
+      <h3>Scales with you</h3>
+      <p>You've taken on 8 people in the last 6 months. BigChange grows with Durant Sports — more teams, more job types, more contracts. No need to change platform again. Everything is already there as you add it.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🛡️</div>
+      <h3>24/7 UK-based support</h3>
+      <p>Leeds-based support, 24 hours a day. When your team has an issue in the field, someone answers. Not a chatbot, not a ticket — a person who knows the system.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📍</div>
+      <h3>Geofencing with What3Words</h3>
+      <p>You mentioned cricket clubs and sites with no postcode. Geofence each site with What3Words so teams are directed to the exact entrance — the right gate, the right car park, the right pitch.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🔎</div>
+      <h3>Unscheduled jobs — never lost</h3>
+      <p>Every job raised, filtered by category and date. Save "unscheduled netting jobs" as a favourite view and pull it up in one click. The pool of work you've got outstanding, always visible.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="reveal">
+    <div class="section-tag">What We Covered</div>
+    <h2>Features demonstrated — click to explore</h2>
+  </div>
+  <div class="reveal">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
+      <button class="ftab active" onclick="showTab('tab-crm',this)">🏢 CRM</button>
+      <button class="ftab" onclick="showTab('tab-scheduling',this)">📅 Scheduling</button>
+      <button class="ftab" onclick="showTab('tab-app',this)">📱 Field App</button>
+      <button class="ftab" onclick="showTab('tab-projects',this)">🏗️ Group Projects</button>
+      <button class="ftab" onclick="showTab('tab-finance',this)">💷 Finance & Xero</button>
+      <button class="ftab" onclick="showTab('tab-integrations',this)">🔗 Integrations</button>
+    </div>
+
+    <div id="tab-crm" class="tab-panel" style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">CRM — customers, sites and full history</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Parent/child structure — council or trust as parent, individual sites (schools, clubs, pitches) underneath</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Full job history per site — every visit, every photo, every worksheet, every certificate. Click in and see everything ever done</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Geofencing with What3Words — exact entrance, no postcode needed. Shown for Jewsbury Sports Centre in the demo</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Site-specific notes — gate codes, parking, access instructions — shown on the device when the team arrives</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Client portal — councils and trusts log in to see job cards, photos and certificates without you sending anything</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Internal notes with tagging — log calls, tag colleagues, set due dates. Full audit trail with time and date</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Attachments — RAMs, site-specific compliance docs stored against each site</span></div>
+      </div>
+    </div>
+
+    <div id="tab-scheduling" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Scheduling — reactive and project in one diary</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Daily, weekly and monthly views — full drag-and-drop across all views. Move a job, it updates everywhere instantly</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Default assistants — schedule the team leader and the assistant is allocated automatically. You're actually managing 10 schedules, not 26</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Drive time chevrons — warns you if two jobs are too close. You moved 11 jobs in 20 minutes last Tuesday — this makes that faster, not slower</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Scheduling Assist AI — find who's nearest and most cost-effective to send to each job, within a date range you set</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Unscheduled jobs queue — filtered by job type. Save "unscheduled netting jobs" as a favourite view — one click</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Job colour by type — colour-code reactive vs project vs planned maintenance so you can see the mix at a glance</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Map view of all jobs — see where everything is across the country with the date underneath. Plan ahead geographically</span></div>
+      </div>
+    </div>
+
+    <div id="tab-app" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Field App — simple enough the team will actually use it</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Own phones or BigChange tablets — Samsung or Zebra, rugged, locked down. Cradle installed in van free</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Satnav built in — Google Maps or Waze, team preference. They won't need a separate app for directions</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Time tracking — start work, end work on the device. GPS-stamped. Assistants log their own times. Forced at job start if you want</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">RAMs forced before start — can't begin the job without completing. Customisable per job type</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Voice-to-text for job notes — speak instead of type. The description of works done in seconds</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Photos timestamped and GPS-stamped — annotatable. Proof of condition before and after. No disputes</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Worksheets per job type — flooring gets flooring forms, netting gets netting forms, pulled through automatically</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Customer signature — on device or QR code so the client signs on their own phone</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Vehicle checks — customisable questions, forced every 7 days. Replaces RAM Tracking's vehicle check function</span></div>
+      </div>
+    </div>
+
+    <div id="tab-projects" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Group Projects — multi-stage, one folder</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">One project folder — up to three stages (survey, install, sign-off or your own names). All under one reference</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Different teams, different days — each stage has its own job, its own team, its own worksheets. All linked</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Project financial overview — planned cost vs actual cost vs what's left to invoice. Live data as the project progresses</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Planned hours vs actual hours — see exactly where you went over or under on each project</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Category breakdown within the project — if a project has flooring and CCTV, each job is categorised separately and rolls up into the right reporting</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Project overview tab — high-level view of project status, costs and what's outstanding at a glance</span></div>
+      </div>
+    </div>
+
+    <div id="tab-finance" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Finance & Xero — invoice workflow built in</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Xero two-way integration — invoices push to Xero automatically. When Xero marks as 100% paid, it feeds back into BigChange</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">"Ready to invoice" flag — raised on job completion automatically. Saved view shows the office every job waiting to be invoiced</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Pre-invoice payment flag — you invoice before the job. Create a custom flag "awaiting payment" and see at a glance what's been paid before you send the team</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Invoice from completed job — all line items pre-populated from the quote. One click to send</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Cost price vs selling price per job — margin shown on every job. True profitability visible on screen</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Purchase orders — raise POs in BigChange, track costs against jobs</span></div>
+      </div>
+    </div>
+
+    <div id="tab-integrations" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Integrations — keeps HubSpot and PandaDoc in place</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">HubSpot → BigChange API — when PandaDoc quote accepted → HubSpot deal stage updated → BigChange job created automatically. Customer name, site, financials all pulled through</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Confirmed by our SE on the call — we have a customer that has already implemented this. Documentation available or we can introduce a partner to build it</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">PandaDoc stays — your 30-page complex quotes are not being replaced. Too long for BigChange quoting. Keep PandaDoc, just automate the handover into the job</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">HubSpot CRM stays — sales pipeline, contacts and deal management stay in HubSpot. BigChange is the operational system</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Xero stays — finance stays in Xero. BigChange integrates two-way as a platinum Xero partner</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Open API — full documentation available if you have internal resource to build it yourself</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTNING -->
+<section class="section" id="lightning">
+  <div class="reveal">
+    <div class="section-tag">Just Launched</div>
+    <h2>BigChange Lightning — AI built in</h2>
+    <p class="subtitle">You use ChatGPT — so you already know the value. Lightning is BigChange's AI platform, launched last week. Included in the licence, no extra cost. You mentioned it in the call and Matthew Beecham showed you JustAsk in action.</p>
+  </div>
+  <div style="background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);border-radius:var(--bc-radius);padding:40px;position:relative;overflow:hidden;" class="reveal">
+    <div style="position:absolute;top:-40%;right:-10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,203,.08) 0%,transparent 70%);"></div>
+    <div style="position:relative;z-index:2;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+        <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,rgba(0,194,203,.15),rgba(0,102,255,.15));border:3px solid var(--bc-cyan);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">⚡</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bc-cyan);margin-bottom:4px;">BigChange Lightning · launched last week</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:24px;color:#fff;">Like ChatGPT — but connected to all your data.</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">💬</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">JustAsk</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">Ask your data anything. "Show me profitability on CCTV work this quarter." "Which team leader has the most overtime?" Instant answer.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">🔧</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">JobReady</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">Before arriving on site, AI briefs the team leader — previous visits, any issues, what to prepare. First-time quality up.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">📋</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">JobScribe</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">AI improves job write-ups automatically. Team leaders speak, AI writes a professional outcome. No typing, no delay.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">🎓</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">FieldReady</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">Trains new starters on your specific processes. You've grown by 8 people in 6 months — FieldReady gets them up to speed faster.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:16px;background:rgba(0,102,255,.04);border-left:4px solid var(--bc-blue);border-radius:8px;padding:14px 20px;" class="reveal">
+    <div style="font-size:13px;color:var(--bc-gray-800);line-height:1.6;"><strong>List price is £99.94/user including Lightning.</strong> Everything you've seen today — including all AI features — is included in one per-user price. <a href="https://www.bigchange.com/lightning" target="_blank" style="color:var(--bc-blue);font-weight:600;">See Lightning at bigchange.com →</a></div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" id="cases">
+  <div class="reveal">
+    <div class="section-tag">Field Service on BigChange</div>
+    <h2>Companies that made the same move</h2>
+    <p class="subtitle">Field service businesses that moved from paper and disconnected systems to one platform.</p>
+  </div>
+  <div class="case-grid">
+
+    <a href="https://www.bigchange.com/success-stories/bigchange-helps-clearground-clean-up-on-workforce-health-and-safety" target="_blank" rel="noopener" class="case-card reveal" style="text-decoration:none;color:inherit;">
+      <div style="width:100%;height:200px;overflow:hidden;background:#1a1f36;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/67d9621d9113f349a6e14027_Clearground.jpeg" alt="Clearground" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Field Services · Compliance · Multi-team · Growing Business</div>
+        <h4>Clearground — multiple teams, multiple job types, one system</h4>
+        <p>Field service company with multiple service divisions replaced disconnected apps with BigChange. Different worksheets per job type, vehicle tracking, compliance workflows. The same journey Durant Sports is on — growing fast and needing one system that scales.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Read case study →</div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=VtWMHspNUXg" target="_blank" rel="noopener" class="case-card reveal" style="text-decoration:none;color:inherit;">
+      <div style="width:100%;height:200px;overflow:hidden;background:#1a1f36;position:relative;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/67d92cbec0a9389575acc169_Pinnacle.jpeg" alt="Pinnacle FM" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;"><div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-left:16px solid var(--bc-dark);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;"></div></div></div>
+        <div style="position:absolute;top:10px;right:10px;background:rgba(255,0,0,.9);color:#fff;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;">▶ Watch</div>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Facilities Management · National · Contracts with Councils &amp; Trusts</div>
+        <h4>Pinnacle FM — contracts with councils and large organisations</h4>
+        <p>One of the UK's largest FM providers managing contracts for councils, housing trusts and public sector organisations — the same client types Durant Sports works with. Their MD explains how BigChange directly wins and retains contracts. Where Durant Sports can be as it scales.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Watch their story →</div>
+      </div>
+    </a>
+
+    <a href="https://www.bigchange.com/success-stories/bigchange-helps-price-group-clean-up" target="_blank" rel="noopener" class="case-card reveal" style="text-decoration:none;color:inherit;">
+      <div style="width:100%;height:200px;overflow:hidden;background:#1a1f36;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/67da73608ade36d2dce34674_The%20Price%20Group.webp" alt="The Price Group" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Multi-service · Multiple Teams · Nationwide</div>
+        <h4>The Price Group — multiple service lines, one system</h4>
+        <p>80 operatives, 60 vehicles across multiple service divisions — all managed in BigChange. Fully paperless, 10% efficiency improvement. Multiple job types, different worksheets per service. The operational maturity Durant Sports is building towards.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Read case study →</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- INDICATIVE PRICING -->
+<section class="section" id="pricing">
+  <div class="reveal">
+    <div class="section-tag">Indicative Pricing</div>
+    <h2>What to expect — based on list pricing</h2>
+    <p class="subtitle">George — once you've sent over your user numbers and current all-in costs, I'll put together a formal commercial proposal. In the meantime, here's what list pricing looks like so you have an idea of where we are.</p>
+  </div>
+
+  <div style="background:var(--bc-white);border-radius:var(--bc-radius);border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);overflow:hidden;max-width:640px;" class="reveal">
+
+    <div style="padding:16px 28px;background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-cyan);">Durant Sports · List Pricing</div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid var(--bc-gray-100);">
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--bc-dark);">Per user (field or back office)</div>
+        <div style="font-size:12px;color:var(--bc-gray-400);margin-top:2px;">All features included — no modules, no add-ons</div>
+      </div>
+      <div style="font-size:15px;font-weight:700;color:var(--bc-blue);">£79.95/user</div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid var(--bc-gray-100);">
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--bc-dark);">Premier support — 24/7, Leeds-based</div>
+        <div style="font-size:12px;color:var(--bc-gray-400);margin-top:2px;">Dedicated onboarding manager, 24 x 1-hour implementation sessions</div>
+      </div>
+      <div style="font-size:15px;font-weight:700;color:var(--bc-blue);">£133/month</div>
+    </div>
+
+    <div style="padding:14px 28px;background:rgba(0,200,83,.03);border-bottom:1px solid rgba(0,200,83,.1);display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:13px;color:var(--bc-gray-600);">Hardwired vehicle tracking + installation</div>
+      <span style="background:rgba(0,200,83,.1);color:var(--bc-green);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;">FREE</span>
+    </div>
+
+    <div style="padding:14px 28px;background:rgba(0,200,83,.03);border-bottom:1px solid rgba(0,200,83,.1);display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:13px;color:var(--bc-gray-600);">Upfront costs</div>
+      <span style="background:rgba(0,200,83,.1);color:var(--bc-green);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;">£0</span>
+    </div>
+
+    <div style="padding:16px 28px;background:rgba(0,102,255,.04);border-bottom:1px solid rgba(0,102,255,.08);">
+      <div style="font-size:13px;color:var(--bc-gray-800);">Xero integration — usually £125/month. Happy to discuss including this once we get into commercials.</div>
+    </div>
+
+    <div style="padding:22px 28px;background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);">
+      <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:6px;">Once I know your user numbers</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.8);">I'll build a formal commercial proposal with your specific pricing — based on what you're paying today and what makes sense for both sides.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section class="section" id="contact">
+  <div class="reveal">
+    <div class="section-tag">Next Steps</div>
+    <h2>Where we go from here</h2>
+    <p class="subtitle">George — send over your user numbers and current all-in costs and we'll go through everything tomorrow.</p>
+  </div>
+
+  <div style="display:grid;gap:16px;max-width:720px;margin-bottom:40px;" class="reveal">
+  <div style="max-width:720px;margin-bottom:40px;" class="reveal">
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:40px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--bc-blue),var(--bc-cyan));border-radius:4px 0 0 4px;"></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">→</div><span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);">Next Step</span></div>
+      <h3 style="font-size:18px;font-weight:700;color:var(--bc-dark);margin-bottom:8px;">Catch up tomorrow — hear your thoughts and plan next steps</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Have a read through this ahead of our call. We'll hear your thoughts, answer any questions, and work out what next steps look like from there.</p>
+    </div>
+  </div>
+
+
+  <div class="contact-section reveal">
+    <div class="contact-avatar">MF</div>
+    <div class="contact-info">
+      <h3>Matthew Fryer</h3>
+      <div class="contact-role">Account Executive — BigChange</div>
+      <div class="contact-details">
+        <span>📧 <a href="mailto:matthew.fryer@bigchange.com">matthew.fryer@bigchange.com</a></span>
+        <span>📞 <a href="tel:+447951081056">07951 081 056</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer"><img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange" style="height:24px;opacity:.4;margin-bottom:12px;"/><br>This proposal was prepared exclusively for Durant Sports. Confidential.</div>
+
+<script>
+function showTab(id,btn){document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');}
+const observer=new IntersectionObserver(e=>{e.forEach((e,i)=>{e.isIntersecting&&(setTimeout(()=>e.target.classList.add('visible'),i*80),observer.unobserve(e.target))})},{threshold:.15});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>20)});
+</script>
+</body>
+</html>
